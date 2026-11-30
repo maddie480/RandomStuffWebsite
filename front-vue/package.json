@@ -32,10 +32,5 @@
     "prettier": "^3.10.1",
     "sass": "^1.108.2",
     "vite": "^8.4.0"
-  },
-  "overrides": {
-    "eslint": {
-      "minimatch": "^11.0.1"
-    }
   }
 }
