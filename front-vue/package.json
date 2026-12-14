@@ -13,7 +13,7 @@
   "dependencies": {
     "axios": "^1.22.0",
     "downloadjs": "^1.4.7",
-    "js-yaml": "^5.5.1",
+    "js-yaml": "^5.6.0",
     "vue": "^3.5.47",
     "vue-multiselect": "^3.5.0",
     "vue-router": "^5.6.1",
