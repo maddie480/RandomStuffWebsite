@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * This servlet provides the GameBanana search API, and other APIs that are used by Olympus or the Banana Mirror Browser.
+ * This servlet provides the GameBanana search API, and other APIs that are used by Olympus or the Mod Browser.
  */
 @WebServlet(name = "CelesteModSearchService", loadOnStartup = 2, urlPatterns = {"/celeste/gamebanana-search",
         "/celeste/gamebanana-search-reload", "/celeste/gamebanana-list", "/celeste/gamebanana-categories", "/celeste/gamebanana-info",

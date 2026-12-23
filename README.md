@@ -16,12 +16,12 @@ The `src` folder contains the source for everything provided by the Java servlet
 - [the Discord Custom Slash Commands app](https://maddie480.ovh/discord-bots#custom-slash-commands)
 - [the Discord Timezone Bot](https://maddie480.ovh/discord-bots#timzeone-bot) - this repository only includes the "without timezone roles" variant; the one with timezone roles needs a bot user to work, and as such is [part of the backend](https://github.com/maddie480/RandomBackendStuff/tree/main/src/main/java/ovh/maddie480/randomstuff/backend/discord/timezonebot)
 - Some [GameBanana](https://gamebanana.com)-related APIs extending the official API, described below
-- [the BananaBot app for Discord](https://maddie480.ovh/discord-bots#bananabot) - allows searching for Celeste mods on GameBanana, using the same search as Olympus and the Banana Mirror Browser
+- [the BananaBot app for Discord](https://maddie480.ovh/discord-bots#bananabot) - allows searching for Celeste mods on GameBanana, using the same search as Olympus and the Mod Browser
 - the [Everest](https://maddie480.ovh/celeste/everest-versions) and [Olympus](https://maddie480.ovh/celeste/olympus-versions) versions list APIs
 - ... and some other things of more limited use that are on the website.
 
 The `front-vue` folder contains the source for more dynamic frontend parts made in [Vue.js](https://vuejs.org/):
-- [the Banana Mirror Browser](https://maddie480.ovh/celeste/banana-mirror-browser), a website that can substitute to [the GameBanana Celeste section](https://gamebanana.com/games/6460) if it is down. Files and images are [hosted on 0x0ade's server](https://celestemodupdater.0x0a.de/). Mod info and files on this server are kept up-to-date by [the Everest update checker](https://github.com/maddie480/EverestUpdateCheckerServer).
+- [the Celeste Mod Browser](https://maddie480.ovh/celeste/mod-browser), a website that can substitute to [the GameBanana Celeste section](https://gamebanana.com/games/6460) if it is down. Files and images are [hosted on 0x0ade's server](https://celestemodupdater.0x0a.de/). Mod info and files on this server are kept up-to-date by [the Everest update checker](https://github.com/maddie480/RandomBackendStuff/tree/main/src/main/java/ovh/maddie480/randomstuff/backend/celeste/moddatabase).
 - [the Celeste Map Tree Viewer](https://maddie480.ovh/celeste/map-tree-viewer), a tool allowing you to see the raw contents of your map .bin as a tree, in order to find out what it is or search for a specific entity, trigger, decal or styleground.
 - [the Celeste Wipe Converter](https://maddie480.ovh/celeste/wipe-converter), a service to turn custom Celeste screen wipes into a format the game can use (with the [Maddie's Helping Hand](https://github.com/maddie480/MaddieHelpingHand) mod).
 - [the Celeste File Searcher](https://maddie480.ovh/celeste/file-searcher), a tool to find in which Celeste mod(s) a file is on GameBanana, based on its path in the zip.

@@ -16,7 +16,7 @@ import java.nio.charset.StandardCharsets;
  * The build script puts all the resources along with the Java app's resources, and moves Vue's index.html
  * into a vue-index.html within the project's classpath. So we just need to send that!
  */
-@WebServlet(name = "VueServer", urlPatterns = {"/celeste/wipe-converter", "/celeste/banana-mirror-browser",
+@WebServlet(name = "VueServer", urlPatterns = {"/celeste/wipe-converter", "/celeste/mod-browser",
         "/celeste/map-tree-viewer", "/celeste/file-searcher", "/celeste/graphics-dump-browser", "/celeste/asset-drive"})
 public class VueServer extends HttpServlet {
     @Override
@@ -24,11 +24,11 @@ public class VueServer extends HttpServlet {
         try (InputStream is = VueServer.class.getClassLoader().getResourceAsStream("vue-index.html")) {
             String contents = IOUtils.toString(is, StandardCharsets.UTF_8);
 
-            if (request.getRequestURI().equals("/celeste/banana-mirror-browser")) {
+            if (request.getRequestURI().equals("/celeste/mod-browser")) {
                 contents = contents
-                        .replace("${page_title}", StringEscapeUtils.escapeHtml4("Banana Mirror Browser"))
+                        .replace("${page_title}", StringEscapeUtils.escapeHtml4("Celeste Mod Browser"))
                         .replace("${page_description}", StringEscapeUtils.escapeHtml4(
-                                "If GameBanana is down or being slow, you can download Celeste mods here instead."));
+                                "An alternate browser for Celeste mods, that also lets you download mods from mirrors if GameBanana is slow or down."));
             } else if (request.getRequestURI().equals("/celeste/wipe-converter")) {
                 contents = contents
                         .replace("${page_title}", StringEscapeUtils.escapeHtml4("Celeste Wipe Converter"))

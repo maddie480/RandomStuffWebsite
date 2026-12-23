@@ -41,11 +41,6 @@
             allowing to view the assets across all folders more easily.
         </li>
         <li>
-            <b><a href="/celeste/banana-mirror-browser">Banana Mirror Browser</a>:</b> a complete mirror of
-            <a href="https://gamebanana.com/games/6460" target="_blank">Celeste mods on GameBanana</a>
-            that you can use if GameBanana is slow or down.
-        </li>
-        <li>
             <b><a href="/celeste/news-network-subscription">#celeste_news_network Subscription</a>:</b> register a
             Discord
             webhook there to receive posts from EXOK's Mastodon account and/or Celeste modding news. This service is
@@ -105,6 +100,12 @@
             <b><a href="/celeste/map-tree-viewer">Map Tree Viewer</a>:</b> this tool displays a Celeste map as a tree,
             allowing you to see
             how those are structured, and to search for entities by name. You can also convert maps to JSON.
+        </li>
+        <li>
+            <b><a href="/celeste/mod-browser">Mod Browser</a>:</b> an alternate browser for the
+            <a href="https://gamebanana.com/games/6460" target="_blank">Celeste mods on GameBanana</a>
+            (and eventual future alternate sites) that also lets you download mods from mirrors if GameBanana
+            is slow or down.
         </li>
         <li>
             <b><a href="/celeste/mod-structure-verifier">Mod Structure Verifier</a>:</b> a service that runs a few

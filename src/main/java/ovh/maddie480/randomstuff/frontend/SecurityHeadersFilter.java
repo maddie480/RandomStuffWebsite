@@ -35,7 +35,7 @@ public class SecurityHeadersFilter extends HttpFilter {
                     "img-src 'self' data:; " +
                     "frame-ancestors 'none'; " +
                     "object-src 'none';");
-        } else if (req.getRequestURI().equals("/celeste/banana-mirror-browser")) {
+        } else if (req.getRequestURI().equals("/celeste/mod-browser")) {
             // allow getting the images from Banana Mirror.
             res.setHeader("Content-Security-Policy", "default-src 'self'; " +
                     "script-src 'self' https://cdn.jsdelivr.net; " +

@@ -256,8 +256,14 @@ export default {
     // - https://github.com/EverestAPI/Olympus/blob/main/sharp/CmdUpdateAllMods.cs :: getAllMirrorUrls
     // - https://github.com/EverestAPI/Everest/blob/dev/Celeste.Mod.mm/Mod/Helpers/ModUpdaterHelper.cs :: getAllMirrorUrls
     getMirrorLink(file) {
+      if (this.mirror === "gb") {
+        return file.URL;
+      }
       if (this.mirror === "wegfan") {
         return `https://celeste.weg.fan/api/v2/download/gamebanana-files/${file.MirrorName}`;
+      }
+      if (this.mirror === "risingsunlight") {
+        return `https://library.risingsunlight.dev/celeste/mods/${file.MirrorName}.zip`;
       }
 
       if (file.IsLatestVersion) {

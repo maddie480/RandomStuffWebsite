@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h1>Banana Mirror Browser</h1>
+    <h1>Celeste Mod Browser</h1>
 
     <div>
       <div class="row mt-4 filters">
@@ -72,9 +72,11 @@
             track-by="id"
             label="name"
             :options="[
+              { id: 'gb', name: 'None' },
               { id: 'jade', name: 'Germany (0x0a.de)' },
               { id: 'wegfan', name: 'China (weg.fan)' },
               { id: 'otobot', name: 'North America (celestemods.com)' },
+              { id: 'risingsunlight', name: 'France (risingsunlight.dev)' },
             ]"
             :show-labels="false"
             :searchable="false"
@@ -130,13 +132,13 @@ import VueMultiselect from "vue-multiselect";
 
 const vue = {
   components: { ModListItem, VueMultiselect, ListPaginator },
-  name: "banana-mirror-browser",
+  name: "mod-browser",
   data: () => ({
     page: 1,
     totalCount: 0,
     query: "",
     mods: [],
-    mirror: { id: "jade", name: "Germany (0x0a.de)" },
+    mirror: { id: "gb", name: "None" },
     sort: { id: "latest", name: "Creation date" },
     categoryFilter: { name: "All" },
     subcategoryFilter: { name: "All" },

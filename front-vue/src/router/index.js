@@ -8,11 +8,11 @@ const routes = [
     component: () => import("../views/HomePage.vue"),
   },
   {
-    path: "/celeste/banana-mirror-browser",
-    name: "BananaMirrorBrowser",
-    component: () => import("../views/BananaMirrorBrowser.vue"),
+    path: "/celeste/mod-browser",
+    name: "ModBrowser",
+    component: () => import("../views/ModBrowser.vue"),
     meta: {
-      title: "Banana Mirror Browser",
+      title: "Celeste Mod Browser",
     },
   },
   {

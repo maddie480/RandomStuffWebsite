@@ -57,7 +57,6 @@
 
                 <ul class="dropdown-menu dropdown-menu-sm-end" aria-labelledby="celesteDropdown">
                     <li><a class="dropdown-item" href="/celeste/asset-drive">Asset Drive Browser</a></li>
-                    <li><a class="dropdown-item" href="/celeste/banana-mirror-browser">Banana Mirror Browser</a></li>
                     <li>
                         <a class="dropdown-item <%= "celeste-news-network-subscription".equals(request.getAttribute("navId")) ? "active" : "" %>"
                            href="/celeste/news-network-subscription">#celeste_news_network Subscription</a></li>
@@ -81,6 +80,7 @@
                     <li><a class="dropdown-item" href="/lua-cutscenes-documentation/index.html" target="_blank">Lua
                         Cutscenes Documentation</a></li>
                     <li><a class="dropdown-item" href="/celeste/map-tree-viewer">Map Tree Viewer</a></li>
+                    <li><a class="dropdown-item" href="/celeste/mod-browser">Mod Browser</a></li>
                     <li>
                         <a class="dropdown-item <%= "mod-structure-verifier".equals(request.getAttribute("navId")) ? "active" : "" %>"
                            href="/celeste/mod-structure-verifier">Mod Structure Verifier</a></li>

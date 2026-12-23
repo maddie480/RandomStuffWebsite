@@ -42,18 +42,6 @@
               </li>
               <li>
                 <a
-                  :class="
-                    'dropdown-item ' +
-                    ($route.path === '/celeste/banana-mirror-browser'
-                      ? 'active'
-                      : '')
-                  "
-                  href="/celeste/banana-mirror-browser"
-                  >Banana Mirror Browser</a
-                >
-              </li>
-              <li>
-                <a
                   class="dropdown-item"
                   href="/celeste/news-network-subscription"
                   >#celeste_news_network Subscription</a
@@ -122,6 +110,16 @@
                   "
                   href="/celeste/map-tree-viewer"
                   >Map Tree Viewer</a
+                >
+              </li>
+              <li>
+                <a
+                  :class="
+                    'dropdown-item ' +
+                    ($route.path === '/celeste/mod-browser' ? 'active' : '')
+                  "
+                  href="/celeste/mod-browser"
+                  >Mod Browser</a
                 >
               </li>
               <li>
