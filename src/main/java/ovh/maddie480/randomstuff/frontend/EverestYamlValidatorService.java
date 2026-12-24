@@ -48,8 +48,8 @@ public class EverestYamlValidatorService extends HttpServlet {
             Name = source.Name;
             Version = source.Version;
             // we don't care about DLL
-            Dependencies = source.Dependencies.stream().map(EverestYamlDependencyScanRecord::new).toList();
-            OptionalDependencies = source.OptionalDependencies.stream().map(EverestYamlDependencyScanRecord::new).toList();
+            Dependencies = source.Dependencies.stream().map(d -> new EverestYamlDependencyScanRecord(d, false)).toList();
+            OptionalDependencies = source.OptionalDependencies.stream().map(d -> new EverestYamlDependencyScanRecord(d, true)).toList();
         }
 
         public Map<String, Object> toMap() {
@@ -65,10 +65,12 @@ public class EverestYamlValidatorService extends HttpServlet {
     // EverestYamlDependencyRecord but it has a LatestVersion field
     public static class EverestYamlDependencyScanRecord extends EverestYamlDependencyRecord {
         public String LatestVersion;
+        public boolean IsOptional;
 
-        public EverestYamlDependencyScanRecord(EverestYamlDependencyRecord source) {
+        public EverestYamlDependencyScanRecord(EverestYamlDependencyRecord source, boolean isOptional) {
             Name = source.Name;
             Version = source.Version;
+            IsOptional = isOptional;
         }
 
         public Map<String, String> toMap() {
@@ -270,8 +272,9 @@ public class EverestYamlValidatorService extends HttpServlet {
                         EverestYamlDependencyRecord databaseDependency = database.stream()
                                 .filter(entry -> entry.Name.equals(dependency.Name)).findFirst().orElse(null);
 
+                        String optional = dependency.IsOptional ? " optional " : " ";
                         if (databaseDependency == null) {
-                            problems.add("One of your dependencies, \"" + dependency.Name + "\", does not exist in the database." +
+                            problems.add("One of your" + optional + "dependencies, \"" + dependency.Name + "\", does not exist in the database." +
                                     " Ensure you use the name this dependency uses in its own everest.yaml.");
                         } else {
                             Version requiredVersion = null, databaseVersion = null;
@@ -279,7 +282,7 @@ public class EverestYamlValidatorService extends HttpServlet {
                             try {
                                 requiredVersion = new Version(dependency.Version);
                             } catch (IllegalArgumentException e) {
-                                problems.add("The version of \"" + dependency.Name + "\" you're requiring, \"" + dependency.Version + "\", does not have a valid format." +
+                                problems.add("The version of \"" + dependency.Name + "\" that you put in your" + optional + "dependencies, \"" + dependency.Version + "\", does not have a valid format." +
                                         " You can replace it with \"" + databaseDependency.Version + "\", which is the latest version of it.");
                             }
                             // try parsing the version in the mod database (this one doesn't check for valid version numbers aaa)
@@ -295,9 +298,9 @@ public class EverestYamlValidatorService extends HttpServlet {
                                 String problem = databaseVersion.satisfiesDependencyOn(requiredVersion);
                                 if (problem != null) {
                                     if (Arrays.asList("Everest", "EverestCore").contains(dependency.Name)) {
-                                        problems.add("Your dependency on \"" + dependency.Name + "\" will prevent your mod from loading for people that have the latest stable version of Everest installed: " + problem);
+                                        problems.add("Your" + optional + "dependency on \"" + dependency.Name + "\" will prevent your mod from loading for people that have the latest stable version of Everest installed: " + problem);
                                     } else {
-                                        problems.add("The dependency downloader won't be able to get the version you requested for \"" + dependency.Name + "\": " + problem);
+                                        problems.add("The dependency downloader won't be able to get the version that you put in your" + optional + "dependencies for \"" + dependency.Name + "\": " + problem);
                                     }
                                 } else {
                                     dependency.LatestVersion = databaseDependency.Version;
