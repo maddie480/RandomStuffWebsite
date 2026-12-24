@@ -130,13 +130,21 @@ import ModListItem from "../components/ModListItem.vue";
 import ListPaginator from "../components/ListPaginator.vue";
 import VueMultiselect from "vue-multiselect";
 
+const decodeSafe = (val) => {
+  try {
+    return decodeURIComponent(val);
+  } catch {
+    return "";
+  }
+};
+
 const vue = {
   components: { ModListItem, VueMultiselect, ListPaginator },
   name: "mod-browser",
   data: () => ({
     page: 1,
     totalCount: 0,
-    query: "",
+    query: decodeSafe(window.location.hash.substring(1)),
     mods: [],
     mirror: { id: "gb", name: "None" },
     sort: { id: "latest", name: "Creation date" },
@@ -156,6 +164,8 @@ const vue = {
     searchTriggered: function (event) {
       this.page = 1;
       this.reloadPage();
+      window.location.hash =
+        this.query === "" ? "" : encodeURIComponent(this.query);
       event.preventDefault();
     },
     categoryFilterChanged: function (newComboBoxValue) {
