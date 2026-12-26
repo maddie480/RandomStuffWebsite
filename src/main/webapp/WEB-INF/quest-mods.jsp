@@ -3,8 +3,7 @@
 
 <%@page session="false" %>
 
-<script src="https://code.jquery.com/jquery-4.1.0.min.js"
-        integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+<script src="/vendor/jquery-4.1.0.min.js"></script>
 
 <h1>Liste des mods de Quest</h1>
 

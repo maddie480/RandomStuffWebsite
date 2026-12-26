@@ -423,11 +423,8 @@ public class EverestYamlValidatorService extends HttpServlet {
         String nonce = Base64.getEncoder().encodeToString(nonceBytes);
         request.setAttribute("nonce", nonce);
 
-        // then adjust the CSP to allow both accessing download.js and running the inline script powering the download button.
-        response.setHeader("Content-Security-Policy", "default-src 'self'; " +
-                "script-src 'self' 'nonce-" + nonce + "' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; " +
-                "style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; " +
-                "frame-ancestors 'none'; " +
-                "object-src 'none';");
+        // then adjust the CSP to allow running the inline script powering the download button.
+        response.setHeader("Content-Security-Policy", response.getHeader("Content-Security-Policy")
+                + " script-src 'self' 'nonce-" + nonce + "';");
     }
 }

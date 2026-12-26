@@ -39,10 +39,8 @@ public class UnhandledExceptionFilter extends HttpFilter {
 
             res.setStatus(500);
             res.setHeader("Content-Security-Policy", "default-src 'self'; " +
-                    "script-src 'self' https://cdn.jsdelivr.net; " +
-                    "style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; " +
-                    "frame-ancestors 'none'; " +
-                    "object-src 'none';");
+                    "style-src 'self' 'unsafe-inline'; " +
+                    "object-src 'none'; ");
 
             PageRenderer.render(req, res, "internal-server-error", "Internal Server Error",
                     "Oops, something bad happened. Try again!");
