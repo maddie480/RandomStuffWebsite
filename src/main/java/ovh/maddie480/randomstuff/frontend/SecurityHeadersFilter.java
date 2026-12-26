@@ -29,11 +29,8 @@ public class SecurityHeadersFilter extends HttpFilter {
 
         // allow data URLs for images by default (for some Bootstrap elements) and other stuff as necessary
         if (req.getRequestURI().equals("/celeste/mod-browser")) {
-            csp += "img-src 'self' data: https://*.0x0a.de https://files.catbox.moe https://github.com " +
-                    "https://raw.githubusercontent.com https://em-content.zobj.net https://cdn.discordapp.com " +
-                    "https://everestapi.github.io https://images.gamebanana.com https://files.gamebanana.com " +
-                    "https://i.kym-cdn.com https://bunshine.neocities.org https://i.ibb.co https://puu.sh " +
-                    "https://i.imgur.com https://www.gstatic.com https://i.pinimg.com; ";
+            // images used in mod descriptions can come from anywhere...
+            csp += "img-src 'self' data: https:; ";
         } else if ("/celeste/olympus-news".equals(req.getRequestURI())) {
             csp += "img-src 'self' data: https://everestapi.github.io; ";
         } else if ("/lnj-emotes".equals(req.getRequestURI())) {
