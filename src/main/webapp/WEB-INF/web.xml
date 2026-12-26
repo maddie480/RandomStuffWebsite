@@ -32,4 +32,8 @@
         <filter-name>SecurityHeadersFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
+
+    <session-config>
+        <tracking-mode>URL</tracking-mode>
+    </session-config>
 </web-app>
