@@ -5,12 +5,12 @@
 
 <script src="/vendor/jquery-4.1.0.min.js"></script>
 
-<h1>Liste des outils et logiciels de la communautÃ©</h1>
+<h1>Liste des outils et logiciels de la communauté</h1>
 
 <% if ((boolean) request.getAttribute("error")) { %>
 <div class="alert alert-danger">Une erreur est survenue lors du
     chargement de la page.
-    Veuillez rÃ©essayer dans quelques minutes, ou contacter Maddie si l'erreur persiste.
+    Veuillez réessayer dans quelques minutes, ou contacter Maddie si l'erreur persiste.
 </div>
 <% } else { %>
 <% for (Tool tool : (List<Tool>) request.getAttribute("tools")) { %>
@@ -40,7 +40,7 @@
                     <% } %>
 
                     <div class="mt-3">
-                        <a href="<%= escapeHtml4(tool.downloadUrl) %>" target="_blank" class="btn btn-success">TÃ©lÃ©charger</a>
+                        <a href="<%= escapeHtml4(tool.downloadUrl) %>" target="_blank" class="btn btn-success">Télécharger</a>
                         <% if (tool.moreInfoUrl != null && !tool.moreInfoUrl.isEmpty() && tool.moreInfoUrl.startsWith("http")) { %>
                         <a href="<%= escapeHtml4(tool.moreInfoUrl) %>" class="btn btn-link" target="_blank">Plus
                             d'infos</a>
