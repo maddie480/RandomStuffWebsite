@@ -59,10 +59,10 @@ public class OlympusNewsService extends HttpServlet {
                     // resolve relative paths to the corresponding GitHub-hosted images
                     String imageLink = null;
                     if (Files.exists(Paths.get("/tmp/olympus_news_repo/olympusnews").resolve(entry.image()))) {
-                        imageLink = "https://raw.githubusercontent.com/EverestAPI/EverestAPI.github.io/main/olympusnews/" + entry.image().substring(2);
+                        imageLink = "https://everestapi.github.io/olympusnews/" + entry.image().substring(2);
                     }
                     if (Files.exists(Paths.get("/tmp/olympus_news_repo/olympusnews/archive").resolve(entry.image()))) {
-                        imageLink = "https://raw.githubusercontent.com/EverestAPI/EverestAPI.github.io/main/olympusnews/archive/" + entry.image().substring(2);
+                        imageLink = "https://everestapi.github.io/olympusnews/archive/" + entry.image().substring(2);
                     }
 
                     return new OlympusNews(entry.slug(), entry.title(),
