@@ -217,6 +217,17 @@ export default {
   methods: {
     openDescription() {
       this.descriptionShown = true;
+      setTimeout(() => {
+        // camouflage the image URLs
+        const imgs = document.querySelectorAll(
+          ".gamebanana-description-html img",
+        );
+        for (let i = 0; i < imgs.length; i++) {
+          imgs[i].src =
+            "https://maddie480.ovh/celeste/mod-browser-camo?" +
+            encodeURIComponent(imgs[i].src);
+        }
+      }, 0);
     },
     closeDescription() {
       this.descriptionShown = false;
