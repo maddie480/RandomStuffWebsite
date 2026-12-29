@@ -1,6 +1,7 @@
 package ovh.maddie480.randomstuff.frontend;
 
 import com.google.common.collect.ImmutableMap;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,8 +19,11 @@ import ovh.maddie480.randomstuff.backend.celeste.moddatabase.model.ModRecord;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.SecureRandom;
 import java.time.ZonedDateTime;
@@ -35,7 +39,8 @@ import java.util.stream.Stream;
         "/celeste/gamebanana-search-reload", "/celeste/gamebanana-list", "/celeste/gamebanana-categories", "/celeste/gamebanana-info",
         "/celeste/random-map", "/celeste/gamebanana-featured", "/celeste/everest-versions", "/celeste/everest-versions-reload",
         "/celeste/olympus-versions", "/celeste/loenn-versions", "/celeste/helper-list", "/celeste/gamebanana-subcategories",
-        "/celeste/mod_ids_to_names.json", "/celeste/mod_ids_to_categories.json", "/celeste/mod_ids_to_descriptions.json"})
+        "/celeste/mod_ids_to_names.json", "/celeste/mod_ids_to_categories.json", "/celeste/mod_ids_to_descriptions.json",
+        "/celeste/mod-browser-camo"})
 public class CelesteModSearchService extends HttpServlet {
     private static final Logger log = LoggerFactory.getLogger(CelesteModSearchService.class);
 
@@ -62,7 +67,7 @@ public class CelesteModSearchService extends HttpServlet {
     }
 
     @Override
-    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
         if (request.getRequestURI().equals("/celeste/gamebanana-search-reload")) {
             handleSearchReload(request, response);
             return;
@@ -124,6 +129,10 @@ public class CelesteModSearchService extends HttpServlet {
         }
         if ("/celeste/mod_ids_to_descriptions.json".equals(request.getRequestURI())) {
             handleModIdsToDescriptionsList(response);
+        }
+
+        if ("/celeste/mod-browser-camo".equals(request.getRequestURI())) {
+            handleModBrowserCamo(request, response);
         }
     }
 
@@ -430,6 +439,42 @@ public class CelesteModSearchService extends HttpServlet {
     private void handleModIdsToDescriptionsList(HttpServletResponse response) throws IOException {
         response.setHeader("Content-Type", "application/json");
         response.getOutputStream().write(modIdsToDescriptions);
+    }
+
+    private void handleModBrowserCamo(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+        final String searchedName;
+        {
+            String prefix = request.getQueryString();
+            if (prefix == null) prefix = "";
+            // decode and re-encode, to make sure it's encoded the Java way (URL encoding isn't unique...)
+            prefix = URLEncoder.encode(URLDecoder.decode(prefix, StandardCharsets.UTF_8), StandardCharsets.UTF_8);
+            searchedName = prefix;
+        }
+
+        Path file;
+        try (Stream<Path> list = Files.list(Paths.get("/shared/celeste/mod-browser-camo"))) {
+            file = list
+                    .filter(a -> {
+                        String name = a.getFileName().toString();
+                        name = name.substring(0, name.lastIndexOf("."));
+                        return name.equals(searchedName);
+                    })
+                    .findFirst()
+                    .orElse(null);
+        }
+
+        if (file == null) {
+            response.setStatus(404);
+            PageRenderer.render(request, response, "page-not-found", "Page Not Found",
+                    "Oops, this link seems invalid. Please try again!");
+            return;
+        }
+
+        String mime = file.getFileName().toString();
+        mime = mime.substring(mime.lastIndexOf(".") + 1);
+
+        response.setContentType("image/" + mime);
+        CacheAndCompressionFilter.setUpForDirectFileSend(response, file);
     }
 
     private static String[] tokenize(String string) {
