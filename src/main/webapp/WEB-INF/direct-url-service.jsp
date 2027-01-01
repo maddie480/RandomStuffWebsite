@@ -28,7 +28,8 @@
         </li>
         <li>
             <a href="/celeste/download-everest?branch=stable">https://maddie480.ovh/celeste/download-everest?branch=stable</a>
-            downloads the latest stable version of Everest. Other options for branches are <code>beta</code> and <code>dev</code>.
+            downloads the latest stable version of Everest. Other options for branches are <code>beta</code>,
+            <code>dev</code> and <code>dev-1.5</code>.
         </li>
     </ul>
 </div>

@@ -318,7 +318,7 @@ This API is available at `https://maddie480.ovh/celeste/everest-versions`, and r
 ```
 
 - `version` is the Everest version number.
-- `branch` is either `dev`, `beta` or `stable`. Other branches might be created to test specific features in the future.
+- `branch` is either `dev`, `dev-1.5`, `beta` or `stable`. Other branches might be created to test specific features in the future.
 - `date` is the date at which the version was published, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
 - `commit` is the hash of the commit that was used to build this version.
 - `isNative` indicates whether this is a .NET Core build. Non-native builds are called "legacy" in Olympus.
